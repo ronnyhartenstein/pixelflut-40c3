@@ -1,0 +1,12 @@
+services:
+  ui:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PIXELFLUT: ${PIXELFLUT:-pxl.z-labor.space:1234}
+
+  # Local test server: docker compose --profile test up
+  breakwater:
+    image: sbernauer/breakwater
+    profiles: [test]
