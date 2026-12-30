@@ -15,6 +15,9 @@ import (
 //go:embed index.html
 var indexHTML []byte
 
+//go:embed app.js
+var appJS []byte
+
 // maxUpload bounds the raw RGBA data of all animation frames together.
 const maxUpload = 64 << 20
 
@@ -43,6 +46,11 @@ func main() {
 	http.HandleFunc("GET /{$}", func(rw http.ResponseWriter, _ *http.Request) {
 		rw.Header().Set("Content-Type", "text/html; charset=utf-8")
 		rw.Write(indexHTML)
+	})
+
+	http.HandleFunc("GET /app.js", func(rw http.ResponseWriter, _ *http.Request) {
+		rw.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		rw.Write(appJS)
 	})
 
 	http.HandleFunc("GET /api/size", func(rw http.ResponseWriter, _ *http.Request) {

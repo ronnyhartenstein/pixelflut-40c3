@@ -1,6 +1,6 @@
 FROM golang:1.25-alpine AS build
 WORKDIR /src
-COPY go.mod *.go index.html ./
+COPY go.mod *.go index.html app.js ./
 RUN CGO_ENABLED=0 go build -o /pixelflut .
 
 FROM scratch
